@@ -29,7 +29,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     if action in PROTECTED_ACTIONS:
         return {"allowed": False, "reason": "binding institutional authority is outside reference-system scope"}
 
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required research-office review", "missing": missing}
 
